@@ -11,11 +11,11 @@ in {
 		chown ${username}:${group} ${home}/.ssh
 		chmod 700 ${home}/.ssh
 
-		cp ${./config} ${home}/.ssh/config
+		test -f ${home}/.ssh/config || cp ${./config.template} ${home}/.ssh/config
 		chown ${username}:${group} ${home}/.ssh/config
 		chmod 600 ${home}/.ssh/config
 
-		cp ${./allowed_signers} ${home}/.ssh/allowed_signers
+		test -f ${home}/.ssh/allowed_signers || cp ${./allowed_signers.template} ${home}/.ssh/allowed_signers
 		chown ${username}:${group} ${home}/.ssh/allowed_signers
 		chmod 600 ${home}/.ssh/allowed_signers
 	'';
