@@ -20,7 +20,7 @@ This module is part of ```Typovrak NixOS```, a fully modular and declarative ope
 - 🛡️ **100% FOSS compliant :** No proprietary software included unless explicitly chosen.
 - 🧑‍💻 **Built for developers :** Optimized for speed, keyboard-centric workflows and expressive CLI tooling.
 
-*Explore the full system : 👉 [github.com/typovrak/nixos](https://github.com/typovrak/nixos)*
+*Explore the full system : 👉 [github.com/gpaulissen/nixos](https://github.com/gpaulissen/nixos)*
 
 > [!CAUTION]
 > This module is opinionated, it may **override**, **replace**, or **remove** files and settings **without** prompt. To avoid unexpected changes, **back up** your existing files or **fork** this module to take full control. **Follow this documentation** to avoid any of this problem.
@@ -52,7 +52,7 @@ This module is part of ```Typovrak NixOS```, a fully modular and declarative ope
 Requires NixOS 24.11 or newer.
 
 ### 2. User validation
-the target user must be defined in ```config.username```. See [typovrak main nixos configuration](https://github.com/typovrak/nixos) for more details.
+the target user must be defined in ```config.username```. See [typovrak main nixos configuration](https://github.com/gpaulissen/nixos) for more details.
 
 ### 3. Backup
 No backup needed for this module.
@@ -61,13 +61,13 @@ No backup needed for this module.
 
 ### 🚀 Method 1 : Out-of-the-box
 
-Fetch the module directly in your [main nixos configuration](https://github.com/typovrak/nixos) at ```/etc/nixos/configuration.nix``` using fetchGit
+Fetch the module directly in your [main nixos configuration](https://github.com/gpaulissen/nixos) at ```/etc/nixos/configuration.nix``` using fetchGit
 ```nix
 # /etc/nixos/configuration.nix
 
 let
   nixos-ssh = fetchGit {
-    url = "https://github.com/typovrak/nixos-ssh.git";
+    url = "https://github.com/gpaulissen/nixos-ssh.git";
     ref = "main";
     rev = "d6e3dd9221f7808180924a9cd3dfa5c663bbec4b"; # update to the desired commit
   };
@@ -75,7 +75,7 @@ in
 {
   imports = [
     /etc/nixos/hardware-configuration.nix # system hardware settings
-    /etc/nixos/variables.nix # defines config.username and other variables, see https://github.com/typovrak/nixos for more details
+    /etc/nixos/variables.nix # defines config.username and other variables, see https://github.com/gpaulissen/nixos for more details
     (import "${nixos-ssh}/configuration.nix")
   ];
 }
@@ -90,7 +90,7 @@ sudo nixos-rebuild switch
 
 Want to **personalize** this module ?
 
-Fork it and add this custom module in your [main nixos configuration](https://github.com/typovrak/nixos) at ```/etc/nixos/configuration.nix``` using fetchGit
+Fork it and add this custom module in your [main nixos configuration](https://github.com/gpaulissen/nixos) at ```/etc/nixos/configuration.nix``` using fetchGit
 ```nix
 let
   nixos-ssh = fetchGit {
@@ -101,7 +101,7 @@ let
 in {
   imports = [
     /etc/nixos/hardware-configuration.nix # system hardware settings
-    /etc/nixos/variables.nix # defines config.username and other variables, see https://github.com/typovrak/nixos for more details
+    /etc/nixos/variables.nix # defines config.username and other variables, see https://github.com/gpaulissen/nixos for more details
     (import "${nixos-ssh}/configuration.nix")
   ];
 }
