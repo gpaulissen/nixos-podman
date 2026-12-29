@@ -20,6 +20,9 @@ in {
     test -f ${home}/.ssh/allowed_signers || cp ${./allowed_signers.template} ${home}/.ssh/allowed_signers
     chown ${username}:${group} ${home}/.ssh/allowed_signers
     chmod 600 ${home}/.ssh/allowed_signers
+
+    # xauth with complain unless ~/.Xauthority exists
+    test -f ${home}/.Xauthority || touch ${home}/.Xauthority
   '';
 
   environment.systemPackages = with pkgs; [
