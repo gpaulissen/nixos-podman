@@ -28,7 +28,7 @@ in {
   services.openssh.enable = true;
   services.openssh.settings.PermitRootLogin = "no";                 # NEVER something else
   # Set the next parameter to false only when the public key works well
-  services.openssh.settings.PasswordAuthentication = ${PasswordAuthentication};         
+  services.openssh.settings.PasswordAuthentication = PasswordAuthentication;
   services.openssh.settings.UsePAM = false;                         # Everything off that is not necessary
   services.openssh.settings.AllowUsers = [ "${username}" ];         # You can never be too strict
 }
