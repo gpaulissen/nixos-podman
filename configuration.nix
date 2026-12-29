@@ -5,6 +5,7 @@ let
   group = config.users.users.${username}.group or "users";
   home = config.users.users.${username}.home;
   PasswordAuthentication = config.openssh.settings.PasswordAuthentication or true; # see git repo nixos/variables.nix.template
+  X11Forwarding = config.openssh.settings.X11Forwarding or false; # idem
 in {
   system.activationScripts.ssh = ''
     # no rm for keeping credentials, adding -p
@@ -31,4 +32,5 @@ in {
   services.openssh.settings.PasswordAuthentication = PasswordAuthentication;
   services.openssh.settings.UsePAM = false;                         # Everything off that is not necessary
   services.openssh.settings.AllowUsers = [ "${username}" ];         # You can never be too strict
+  services.openssh.settings.X11Forwarding = X11Forwarding;
 }
