@@ -26,10 +26,12 @@ in {
   };
 
   system.activationScripts.podman = ''
-    if ! test -f /run/user/$(id -u)
+    set -x
+    uid=$(grep ${username} /etc/passwd | cut -d ':' -f 3)
+    if ! test -d /run/user/${uid}
     then
-      mkdir /run/user/$(id -u)
-      chown ${username}:${group} /run/user/$(id -u)
+      mkdir /run/user/
+      chown ${username}:${group} /run/user/${uid}
     fi
   '';
 
