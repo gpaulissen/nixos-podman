@@ -1,15 +1,15 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 let
   username = config.username;
   group = config.users.users.${username}.group or "users";
 in {
-	users = {
-		users.${config.username} = {
-			isNormalUser = true;
-    	extraGroups = [
+  users = {
+    users.${config.username} = {
+      isNormalUser = true;
+      extraGroups = [
         "podman"
-			];
+      ];
       subUidRanges = [
         {
           count = 65534;
@@ -22,7 +22,7 @@ in {
           startGid = 1001;
         }
       ];
-		};
+    };
   };
 
   system.activationScripts.podman = ''
@@ -34,13 +34,43 @@ in {
   '';
 
   environment.systemPackages = with pkgs; [
-    passt # necessary for podman rootless
+    dive            # look into docker image layers
+    passt           # For Pasta rootless networking
     podman
     podman-compose
+    podman-tui      # Terminal mgmt UI for Podman
   ];
   
-	virtualisation.podman = {
-		package = pkgs.podman;
-		enable = true;
-	};
+  virtualisation =  {
+    containers.enable = true;
+    oci-containers.backend = "podman";
+    podman = {
+      enable = true;
+      package = pkgs.podman;
+      autoPrune.enable = true;
+      # Create a `docker` alias for podman, to use it as a drop-in replacement
+      dockerCompat = true;
+      # Required for containers under podman-compose to be able to talk to each other.
+      defaultNetwork.settings.dns_enabled = true;
+    }; # podman
+
+    containers.storage.settings = {
+      storage = {
+        driver = "btrfs";
+        runroot = "/run/containers/storage";
+        graphroot = "/var/lib/containers/storage";
+        options.overlay.mountopt = "nodev,metacopy=on";
+      }; # storage
+    };
+  }; # virtualisation
+
+  users.groups.podman = {
+    name = "podman";
+  };
+
+  # Add 'newuidmap' and 'sh' to the PATH for users' Systemd units. 
+  # Required for Rootless podman.
+  systemd.user.extraConfig = ''
+    DefaultEnvironment="PATH=/run/current-system/sw/bin:/run/wrappers/bin:${lib.makeBinPath [ pkgs.bash ]}"
+  '';
 }
