@@ -2,6 +2,7 @@
 
 let
   username = config.username;
+  group = config.users.users.${username}.group or "users";
 in {
 	users = {
 		users.${config.username} = {
@@ -11,19 +12,11 @@ in {
 			];
       subUidRanges = [
         {
-          count = 1;
-          startUid = 1000;
-        }
-        {
           count = 65534;
           startUid = 100001;
         }
       ];
       subGidRanges = [
-        {
-          count = 1;
-          startGid = 100;
-        }
         {
           count = 999;
           startGid = 1001;
@@ -31,6 +24,14 @@ in {
       ];
 		};
   };
+
+  system.activationScripts.ssh = ''
+    if ! test -f /run/user/$(id -u)
+    then
+      sudo mkdir /run/user/$(id -u)
+      sudo chown ${username}:${group} /run/user/$(id -u)
+    fi
+  '';
 
   environment.systemPackages = with pkgs; [
     passt # necessary for podman rootless
