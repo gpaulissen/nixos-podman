@@ -70,7 +70,7 @@ in {
 
   # Add 'newuidmap' and 'sh' to the PATH for users' Systemd units. 
   # Required for Rootless podman.
-  systemd.user.extraConfig = ''
+  systemd.user.settings.Manager = ''
     DefaultEnvironment="PATH=/run/current-system/sw/bin:/run/wrappers/bin"
   '';
 }
