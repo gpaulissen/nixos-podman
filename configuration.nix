@@ -28,8 +28,8 @@ in {
   system.activationScripts.podman = ''
     if ! test -f /run/user/$(id -u)
     then
-      sudo mkdir /run/user/$(id -u)
-      sudo chown ${username}:${group} /run/user/$(id -u)
+      mkdir /run/user/$(id -u)
+      chown ${username}:${group} /run/user/$(id -u)
     fi
   '';
 
