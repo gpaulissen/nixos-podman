@@ -57,8 +57,10 @@ in {
     containers.storage.settings = {
       storage = {
         driver = "btrfs";
-        runroot = "/run/containers/storage";
-        graphroot = "/var/lib/containers/storage";
+        rootless = {
+          runroot = "/run/containers/storage";
+          graphroot = "/var/lib/containers/storage";
+        };
         options.overlay.mountopt = "nodev,metacopy=on";
       }; # storage
     };
@@ -70,7 +72,7 @@ in {
 
   # Add 'newuidmap' and 'sh' to the PATH for users' Systemd units. 
   # Required for Rootless podman.
-  systemd.user.settings.Manager = ''
-    DefaultEnvironment="PATH=/run/current-system/sw/bin:/run/wrappers/bin"
-  '';
+#  systemd.user.settings.Manager = ''
+#    DefaultEnvironment="PATH=/run/current-system/sw/bin:/run/wrappers/bin"
+#  '';
 }
