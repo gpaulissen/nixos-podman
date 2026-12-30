@@ -25,7 +25,7 @@ in {
 		};
   };
 
-  system.activationScripts.ssh = ''
+  system.activationScripts.podman = ''
     if ! test -f /run/user/$(id -u)
     then
       sudo mkdir /run/user/$(id -u)
