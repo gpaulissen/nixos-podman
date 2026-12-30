@@ -26,12 +26,8 @@ in {
   };
 
   system.activationScripts.podman = ''
-    set -x
-    if ! test -d /run/user/$(grep ${username} /etc/passwd | cut -d ':' -f 3)
-    then
-      mkdir /run/user/
-      chown ${username}:${group} /run/user/$(grep ${username} /etc/passwd | cut -d ':' -f 3)
-    fi
+    mkdir /run/user/$(grep ${username} /etc/passwd | cut -d ':' -f 3) || true
+    chown ${username}:${group} /run/user/$(grep ${username} /etc/passwd | cut -d ':' -f 3)
   '';
 
   environment.systemPackages = with pkgs; [
