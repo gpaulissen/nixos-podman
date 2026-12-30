@@ -2,38 +2,44 @@
 
 let
   username = config.username;
-  group = config.users.users.${username}.group or "users";
-  home = config.users.users.${username}.home;
-  PasswordAuthentication = config.openssh.settings.PasswordAuthentication or true; # see git repo nixos/variables.nix.template
-  X11Forwarding = config.openssh.settings.X11Forwarding or false; # idem
 in {
-  system.activationScripts.ssh = ''
-    # no rm for keeping credentials, adding -p
-    mkdir -p ${home}/.ssh
-    chown ${username}:${group} ${home}/.ssh
-    chmod 700 ${home}/.ssh
-
-    test -f ${home}/.ssh/config || cp ${./config.template} ${home}/.ssh/config
-    chown ${username}:${group} ${home}/.ssh/config
-    chmod 600 ${home}/.ssh/config
-
-    test -f ${home}/.ssh/allowed_signers || cp ${./allowed_signers.template} ${home}/.ssh/allowed_signers
-    chown ${username}:${group} ${home}/.ssh/allowed_signers
-    chmod 600 ${home}/.ssh/allowed_signers
-
-    # xauth with complain unless ~/.Xauthority exists
-    test -f ${home}/.Xauthority || touch ${home}/.Xauthority
-  '';
+	users = {
+		users.${config.username} = {
+			isNormalUser = true;
+    	extraGroups = [
+        "podman"
+			];
+      subUidRanges = [
+        {
+          count = 1;
+          startUid = 1000;
+        }
+        {
+          count = 65534;
+          startUid = 100001;
+        }
+      ];
+      subGidRanges = [
+        {
+          count = 1;
+          startGid = 100;
+        }
+        {
+          count = 999;
+          startGid = 1001;
+        }
+      ];
+		};
+  };
 
   environment.systemPackages = with pkgs; [
-    openssh
+    passt # necessary for podman rootless
+    podman
+    podman-compose
   ];
   
-  services.openssh.enable = true;
-  services.openssh.settings.PermitRootLogin = "no";                 # NEVER something else
-  # Set the next parameter to false only when the public key works well
-  services.openssh.settings.PasswordAuthentication = PasswordAuthentication;
-  services.openssh.settings.UsePAM = false;                         # Everything off that is not necessary
-  services.openssh.settings.AllowUsers = [ "${username}" ];         # You can never be too strict
-  services.openssh.settings.X11Forwarding = X11Forwarding;
+	virtualisation.podman = {
+		package = pkgs.podman;
+		enable = true;
+	};
 }
