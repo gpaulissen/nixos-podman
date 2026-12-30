@@ -53,7 +53,6 @@ in {
 
     containers.storage.settings = {
       storage = {
-        driver = "btrfs";
         rootless = {
           runroot = "/run/containers/storage";
           graphroot = "/var/lib/containers/storage";
