@@ -32,6 +32,7 @@ in {
 
   environment.systemPackages = with pkgs; [
     dive            # look into docker image layers
+    gvproxy
     passt           # For Pasta rootless networking
     podman
     podman-compose
